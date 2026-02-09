@@ -2,7 +2,7 @@
 
 A production-ready URL shortener service (mini Bitly clone) built with Node.js, Express, and MongoDB.
 
-## 🚀 Features
+## Features
 
 - **REST API Design**: Clean, well-structured RESTful endpoints
 - **Clean DB Schema**: Optimized MongoDB schema with proper indexes
@@ -22,7 +22,7 @@ A production-ready URL shortener service (mini Bitly clone) built with Node.js, 
   - URL expiration
   - Custom aliases
 
-## 🧱 Tech Stack
+## Tech Stack
 
 - **Node.js** - Runtime environment
 - **Express** - Web framework
@@ -34,7 +34,7 @@ A production-ready URL shortener service (mini Bitly clone) built with Node.js, 
 - **Helmet** - Security headers
 - **CORS** - Cross-origin resource sharing
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 url-shortener/
@@ -61,7 +61,7 @@ url-shortener/
 └── README.md
 ```
 
-## 🛠️ Installation
+## Installation
 
 1. **Clone the repository**
    ```bash
@@ -99,7 +99,7 @@ url-shortener/
    npm start
    ```
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Create Short URL
 ```http
@@ -215,7 +215,7 @@ Returns a 301 redirect to the original URL.
 GET /health
 ```
 
-## 🔒 Security Features
+## Security Features
 
 - **Rate Limiting**: 
   - General API: 100 requests per 15 minutes
@@ -226,7 +226,7 @@ GET /health
 - **CORS**: Configurable CORS support
 - **Error Handling**: Centralized error handling with proper error messages
 
-## 📊 Database Schema
+## Database Schema
 
 The URL model includes:
 - `originalUrl`: The original long URL
@@ -252,14 +252,14 @@ The URL model includes:
 - `clicks` (descending)
 - `expiresAt` (TTL)
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Run tests (when implemented)
 npm test
 ```
 
-## 🚀 Production Deployment
+## Production Deployment
 
 1. Set `NODE_ENV=production`
 2. Use a production MongoDB instance (MongoDB Atlas recommended)
@@ -270,7 +270,7 @@ npm test
    pm2 start server.js --name url-shortener
    ```
 
-## 📝 Environment Variables
+## Environment Variables
 
 | Variable | Description | Default |
 |----------|-------------|---------|
@@ -280,7 +280,7 @@ npm test
 | `MONGO_URI` | MongoDB connection string | Required |
 | `CORS_ORIGIN` | CORS allowed origin | `*` |
 
-## 🎯 Future Enhancements
+## Future Enhancements
 
 - [ ] User authentication and authorization
 - [ ] QR code generation
@@ -292,10 +292,10 @@ npm test
 - [ ] Password-protected links
 - [ ] Scheduled link activation/deactivation
 
-## 📄 License
+## License
 
 ISC
 
-## 👤 Author
+## Author
 
 Built as a production-grade project demonstration.
