@@ -1,12 +1,16 @@
-/**
- * Centralized Error Handling Middleware
- */
+const logger = require('../config/logger');
 
 const errorHandler = (err, req, res, next) => {
   let error = { ...err };
   error.message = err.message;
 
-  console.error('Error:', err);
+  logger.error('Error:', {
+    message: err.message,
+    stack: err.stack,
+    url: req.originalUrl,
+    method: req.method,
+    ip: req.ip,
+  });
 
   if (err.name === 'CastError') {
     const message = 'Resource not found';

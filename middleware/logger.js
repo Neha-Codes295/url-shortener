@@ -1,20 +1,20 @@
-/**
- * Request Logging Middleware
- */
+const logger = require('../config/logger');
 
-const logger = (req, res, next) => {
+const requestLogger = (req, res, next) => {
   const start = Date.now();
-  
-  console.log(`${req.method} ${req.originalUrl} - ${new Date().toISOString()}`);
   
   res.on('finish', () => {
     const duration = Date.now() - start;
-    console.log(
-      `${req.method} ${req.originalUrl} ${res.statusCode} - ${duration}ms`
-    );
+    logger.info('HTTP request', {
+      method: req.method,
+      url: req.originalUrl,
+      statusCode: res.statusCode,
+      duration: `${duration}ms`,
+      ip: req.ip
+    });
   });
   
   next();
 };
 
-module.exports = logger;
+module.exports = requestLogger;

@@ -1,7 +1,3 @@
-/**
- * Response Formatter Utility
- */
-
 const successResponse = (res, statusCode, data, message = null) => {
   return res.status(statusCode).json({
     success: true,

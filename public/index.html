@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .optional {
+            color: #999;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .result-url {
+            font-size: 18px;
+            color: #667eea;
+            word-break: break-all;
+            margin-bottom: 15px;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            padding: 10px 20px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fee;
+            border-left: 4px solid #f00;
+            border-radius: 4px;
+            color: #c00;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            color: #667eea;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 URL Shortener</h1>
+        <p class="subtitle">Shorten your long URLs instantly</p>
+
+        <form id="shortenForm">
+            <div class="form-group">
+                <label for="originalUrl">Original URL <span class="optional">(required)</span></label>
+                <input 
+                    type="url" 
+                    id="originalUrl" 
+                    name="originalUrl" 
+                    placeholder="https://example.com/very/long/url"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="customAlias">Custom Alias <span class="optional">(optional)</span></label>
+                <input 
+                    type="text" 
+                    id="customAlias" 
+                    name="customAlias" 
+                    placeholder="my-custom-link"
+                    pattern="[a-z0-9_-]+"
+                    minlength="4"
+                    maxlength="20"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="expiresIn">Expires In (days) <span class="optional">(optional, 1-365)</span></label>
+                <input 
+                    type="number" 
+                    id="expiresIn" 
+                    name="expiresIn" 
+                    placeholder="30"
+                    min="1"
+                    max="365"
+                >
+            </div>
+
+            <button type="submit" id="submitBtn">Shorten URL</button>
+        </form>
+
+        <div class="loading" id="loading">Shortening URL...</div>
+
+        <div class="error" id="error"></div>
+
+        <div class="result" id="result">
+            <div class="result-label">Your shortened URL:</div>
+            <div class="result-url" id="shortUrl"></div>
+            <button class="copy-btn" id="copyBtn">Copy to Clipboard</button>
+            <div id="qrCodeContainer" style="margin-top: 20px; text-align: center; display: none;">
+                <div style="margin-bottom: 10px; font-size: 14px; color: #666;">QR Code:</div>
+                <img id="qrCodeImage" style="max-width: 200px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px; background: white;">
+                <div style="margin-top: 10px;">
+                    <a href="/dashboard" style="color: #667eea; text-decoration: none; font-size: 14px;">View Analytics Dashboard →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

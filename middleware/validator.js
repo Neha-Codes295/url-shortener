@@ -1,7 +1,3 @@
-/**
- * Input Validation Middleware
- */
-
 const { body, param, validationResult } = require('express-validator');
 
 const handleValidationErrors = (req, res, next) => {

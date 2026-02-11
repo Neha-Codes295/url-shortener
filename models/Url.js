@@ -1,34 +1,5 @@
 const mongoose = require('mongoose');
 
-const visitSchema = new mongoose.Schema({
-  timestamp: { 
-    type: Date, 
-    default: Date.now,
-    required: true 
-  },
-  ipAddress: {
-    type: String,
-    default: null,
-  },
-  userAgent: {
-    type: String,
-    default: null,
-  },
-  referrer: {
-    type: String,
-    default: null,
-  },
-  country: {
-    type: String,
-    default: null,
-  },
-  device: {
-    type: String,
-    enum: ['desktop', 'mobile', 'tablet', 'unknown'],
-    default: 'unknown',
-  },
-}, { _id: false });
-
 const urlSchema = new mongoose.Schema({
   originalUrl: {
     type: String,
@@ -58,15 +29,6 @@ const urlSchema = new mongoose.Schema({
     lowercase: true,
     match: [/^[a-z0-9_-]+$/, 'Custom alias can only contain lowercase letters, numbers, hyphens, and underscores'],
   },
-  clicks: {
-    type: Number,
-    default: 0,
-    min: 0,
-  },
-  visitHistory: {
-    type: [visitSchema],
-    default: [],
-  },
   expiresAt: {
     type: Date,
     default: null,
@@ -90,10 +52,9 @@ const urlSchema = new mongoose.Schema({
 urlSchema.index({ shortId: 1, isActive: 1 });
 urlSchema.index({ originalUrl: 1 });
 urlSchema.index({ createdAt: -1 });
-urlSchema.index({ clicks: -1 });
 
 urlSchema.virtual('shortUrl').get(function() {
-  return `${process.env.BASE_URL || 'http://localhost:3000'}/${this.shortId}`;
+  return `${process.env.BASE_URL || 'http://localhost:5000'}/${this.shortId}`;
 });
 
 urlSchema.methods.isExpired = function() {
